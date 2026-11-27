@@ -1,121 +1,457 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 	<meta charset="utf-8">
 	<title>Mauno Kiiskinen | Game Developer</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<meta name="description" content="Portfolio of Mauno Kiiskinen, game developer & programmer. Professional projects, game jams and more." />
+	<meta name="description" content="Portfolio of Mauno Kiiskinen, game developer &amp; programmer. Professional projects, game jams and more." />
 	<meta name="keywords" content="Mauno Kiiskinen, game developer, programmer, Unity, C#, portfolio" />
 	<meta name="author" content="Mauno Kiiskinen" />
+	<meta name="theme-color" content="#0b0a12" />
 	<meta name="google-site-verification" content="Aofh4pmYDt6X2yZE8mhy3zLvwGaIOfhcxky0gC-Wh0s" />
+	<meta property="og:title" content="Mauno Kiiskinen | Game Developer" />
+	<meta property="og:description" content="Portfolio of Mauno Kiiskinen, game developer &amp; programmer. Professional projects, game jams and more." />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://maukii.github.io/Portfolio/" />
+	<meta property="og:image" content="https://maukii.github.io/Portfolio/media/social.jpg" />
+	<meta name="twitter:card" content="summary_large_image" />
 
 	<link rel="icon" type="image/png" href="Resources/Images/me.png" />
 	<link rel="apple-touch-icon" href="Resources/Images/me.png" />
 
-	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
-	<link rel="stylesheet" href="assets/css/portfolio.css" />
+	<link rel="stylesheet" href="css/site.css" />
+	<script>document.documentElement.className = 'js';</script>
 </head>
 <body>
-	<!-- Animated background -->
-	<div class="bg-grid" aria-hidden="true"></div>
-	<div class="bg-fx" aria-hidden="true">
-		<div class="bg-glow bg-glow--a"></div>
-		<div class="bg-glow bg-glow--b"></div>
-	</div>
-	<div class="bg-noise" aria-hidden="true"></div>
-	<div class="crt" aria-hidden="true"></div>
+	<div class="fog" aria-hidden="true"></div>
+	<div class="boot" aria-hidden="true"></div>
+	<a class="skip" href="#work">Skip to the projects</a>
 
-	<!-- Header -->
-	<header class="site-header">
-		<a class="brand" href="#/professional">
-			<span class="brand-text">MAUNO<strong>KIISKINEN</strong></span>
-		</a>
+	<!-- Icons for the player's buttons -->
+	<svg class="icons" aria-hidden="true">
+		<symbol id="icon-play" viewBox="0 0 12 12"><path d="M2 1v10l9-5z"/></symbol>
+		<symbol id="icon-pause" viewBox="0 0 12 12"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></symbol>
+		<symbol id="icon-prev" viewBox="0 0 12 12"><path d="M6 1v10L0 6zM12 1v10L6 6z"/></symbol>
+		<symbol id="icon-next" viewBox="0 0 12 12"><path d="M0 1v10l6-5zM6 1v10l6-5z"/></symbol>
+		<symbol id="icon-eject" viewBox="0 0 12 12"><path d="M6 1l5 6H1zM1 9h10v2H1z"/></symbol>
+	</svg>
 
-		<nav class="main-nav" id="mainNav">
-			<a class="nav-link" data-view="professional" href="#/professional">Professional</a>
-			<a class="nav-link" data-view="gamejam" href="#/gamejam">Game Jams</a>
-			<a class="nav-link" data-view="about" href="#/about">About</a>
-			<span class="nav-indicator" aria-hidden="true"></span>
+	<!-- Hero: the candle is drawn live by js/hero.js, the GIF is only shown where that cannot run -->
+	<header class="hero" id="top">
+		<canvas id="candle" tabindex="0" role="img" aria-label="A lone candle on a stone pedestal lights a small patch of snow in the dark. Click it to blow it out."></canvas>
+		<img id="candle-fallback" class="hero__fallback" data-src="media/hero_candle.gif" alt="A lone candle on a stone pedestal lights a small patch of snow in the dark" width="320" height="150" hidden>
+		<noscript><img class="hero__fallback" src="media/hero_candle.gif" alt="A lone candle on a stone pedestal lights a small patch of snow in the dark" width="320" height="150"></noscript>
+
+		<!-- Camcorder words over the scene -->
+		<div class="hero__osd" aria-hidden="true">
+			<span class="hero__rec">Rec</span>
+			<span class="hero__hint" id="hero-hint">Click the flame</span>
+			<span class="hero__stamp" id="hero-stamp"></span>
+		</div>
+
+		<div class="hero__name">
+			<h1 class="tape">Mauno Kiiskinen</h1>
+			<p class="hero__role">Game developer &amp; programmer</p>
+		</div>
+
+		<nav class="nav" aria-label="Sections">
+			<a href="#work">Professional</a>
+			<a href="#gamejam">Game jams</a>
+			<a href="#more">More tapes</a>
+			<a href="#about">About</a>
 		</nav>
-
-		<ul class="social">
-			<li><a href="https://www.linkedin.com/in/mauno-kiiskinen-389045151/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
-			<li><a href="https://github.com/maukii?tab=repositories" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
-			<li><a href="https://maukii.itch.io/" target="_blank" rel="noopener" aria-label="itch.io"><i class="fab fa-itch-io"></i></a></li>
-			<li><a href="https://twitter.com/maunokiiskinen" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i></a></li>
-		</ul>
-
-		<button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
 	</header>
 
-	<!-- Main app -->
-	<main id="app">
+	<main>
+		<!-- Projects: every tape on the two shelves carries its own notes, js/shop.js plays the chosen one on the television -->
+		<section class="section" id="work">
+			<div class="wrap">
+				<p class="section__eyebrow">Studio &amp; team work</p>
+				<h2 class="tape section__title">Professional Projects</h2>
+				<p class="section__lead">Shipped titles and production work. Pick a tape from the shelf to put it in the player.</p>
 
-		<!-- Professional view -->
-		<section class="view" data-view="professional">
-			<div class="view-head">
-				<span class="eyebrow">Studio &amp; team work</span>
-				<h1>Professional Projects</h1>
-				<p>Shipped titles and production work. Drag, swipe, or use the arrows. Click the highlighted project for the full story.</p>
-			</div>
-			<div class="carousel" data-carousel="professional"></div>
-		</section>
+				<div class="player" id="player">
+					<div class="set">
+						<div class="tv" id="tv">
+							<div class="tv__screen">
+								<video class="tv__picture" id="tv-video" muted loop playsinline preload="none"></video>
+								<img class="tv__picture" id="tv-image" alt="" hidden>
+								<canvas class="tv__static" id="tv-static" width="160" height="100"></canvas>
+								<p class="tv__empty">No tape<br><span>Pick one from the shelf</span></p>
+								<div class="tv__crt"></div>
+								<p class="osd osd--mode" id="osd-mode">Pause</p>
+								<p class="osd osd--channel" id="osd-channel">CH 01</p>
+								<p class="osd osd--title" id="osd-title"></p>
+								<p class="osd osd--time" id="osd-time">0:00:00</p>
+								<button class="tv__start" id="tv-start" type="button" aria-label="Play this tape"><svg><use href="#icon-play"/></svg></button>
+							</div>
+							<div class="tv__panel">
+								<span class="tv__brand">Maukii<i>·</i>Vision</span>
+								<button class="knob" id="toggle-tracking" type="button" aria-pressed="false">Clean picture</button>
+								<button class="knob" id="toggle-sound" type="button" aria-pressed="false">Sound</button>
+								<span class="tv__led" aria-hidden="true"></span>
+							</div>
+						</div>
 
-		<!-- Game jam view -->
-		<section class="view" data-view="gamejam">
-			<div class="view-head">
-				<span class="eyebrow">48-hour sprints &amp; experiments</span>
-				<h1>Game Jam Projects</h1>
-				<p>Fast, weird and fun. The places I get to experiment with shaders, tools and new tech.</p>
-			</div>
-			<div class="carousel" data-carousel="gamejam"></div>
-		</section>
-
-		<!-- About view -->
-		<section class="view" data-view="about">
-			<div class="about-wrap">
-				<div class="about-media">
-					<div class="about-photo">
-						<img src="Resources/Images/avatar_small.png" alt="Mauno Kiiskinen" />
+						<div class="vcr" id="vcr">
+							<div class="vcr__slot" aria-hidden="true"><span class="vcr__tape"><span class="tape" id="vcr-label"></span></span></div>
+							<output class="vcr__display" id="vcr-display" aria-live="off">STOP 0:00:00</output>
+							<div class="vcr__buttons">
+								<button type="button" id="button-prev" aria-label="Previous tape"><svg><use href="#icon-prev"/></svg></button>
+								<button type="button" id="button-play" aria-label="Play or pause"><svg><use href="#icon-play"/></svg></button>
+								<button type="button" id="button-next" aria-label="Next tape"><svg><use href="#icon-next"/></svg></button>
+								<button type="button" id="button-eject" aria-label="Eject the tape"><svg><use href="#icon-eject"/></svg></button>
+							</div>
+						</div>
 					</div>
-					<div class="about-badges">
-						<span>Unity</span><span>C#</span><span>Unreal</span><span>C++</span><span>Shaders</span><span>Gameplay</span><span>Tools</span><span>Backend</span>
-					</div>
+
+					<aside class="card" id="card" aria-live="polite">
+						<p class="card__head"><span>Now playing</span><span id="card-count"></span></p>
+						<div class="card__body" id="card-body"></div>
+					</aside>
 				</div>
-				<div class="about-body">
-					<span class="eyebrow">About me</span>
-					<h1>Hi, I'm Mauno.</h1>
-					<p class="about-lead">A game developer &amp; programmer currently working at <a href="https://www.smallgiantgames.com/" target="_blank" rel="noopener">Small Giant Games</a> on <a href="https://www.empiresandpuzzles.com/" target="_blank" rel="noopener">Empires &amp; Puzzles</a>.</p>
-					<p>Since 2016 I've been exploring digital landscapes as a game developer. My weapons of choice are Unity and C#, which I've used to bring gaming fantasies to life, from crafting free-to-play mobile games to epic quests onto Steam. One of my proudest achievements was transforming a free-to-play mobile game into a full-fledged Steam release, complete with controller support.</p>
-					<p>On the tech side, Unity is my trusty steed, but I'm known to tame Unreal when the occasion calls for it. I've dabbled in the arcane arts of shaders, mastered the intricacies of optimization, and made user interfaces sparkle like rare in-game items. My journey has spanned both front-end and back-end development, forging new content and features that beckon players to return for more.</p>
-					<div class="about-actions">
-						<a class="btn btn--primary" href="#/professional">View my work <i class="fas fa-arrow-right"></i></a>
-						<a class="btn btn--ghost" href="https://www.linkedin.com/in/mauno-kiiskinen-389045151/" target="_blank" rel="noopener">Connect on LinkedIn</a>
-					</div>
-				</div>
+
+				<ol class="shelf">
+					<li class="tape-slot" id="tape-empires-and-puzzles" data-kind="video" data-media="Resources/Videos/EmpiresAndPuzzles.mp4" data-poster="media/projects/empires-and-puzzles.jpg">
+						<button class="cassette cassette--small" type="button">
+							<span class="cassette__label"><img src="media/projects/empires-and-puzzles.jpg" alt=""></span>
+							<span class="cassette__title tape">Empires &amp; Puzzles</span>
+							<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						</button>
+						<div class="tape-notes">
+							<h3>Empires &amp; Puzzles</h3>
+							<p class="tape-notes__meta"><span>Apr 2024 - Present</span><span>Live · Small Giant Games</span></p>
+							<p>A fresh take on match-3 puzzle games, combining RPG elements, PvE quests and base-building, topped off with epic PvP duels, from 1v1 Raids to 100v100 Wars.</p>
+							<p class="tape-notes__role"><strong>My role</strong> I'm part of the development team on Empires &amp; Puzzles. My main focus has been building new heroes and their abilities, and fixing bugs around the complex interactions between them.</p>
+							<p class="tape-notes__links"><a class="rent" href="https://play.google.com/store/apps/details?id=com.smallgiantgames.empires&amp;hl=en_US" target="_blank" rel="noopener">Android</a> <a class="rent" href="https://www.empiresandpuzzles.com/" target="_blank" rel="noopener">Website</a></p>
+						</div>
+					</li>
+
+					<li class="tape-slot" id="tape-boom-slingers" data-kind="video" data-media="Resources/Videos/BoomSlingersTrailer.mp4" data-poster="media/projects/boom-slingers.jpg">
+						<button class="cassette cassette--small" type="button">
+							<span class="cassette__label"><img src="media/projects/boom-slingers.jpg" alt=""></span>
+							<span class="cassette__title tape">Boom Slingers</span>
+							<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						</button>
+						<div class="tape-notes">
+							<h3>Boom Slingers</h3>
+							<p class="tape-notes__meta"><span>Jul 2023 - Apr 2024</span><span>2M+ players</span></p>
+							<p>An explosive turn-based action game. Battle other Slingers and collect weapons, characters and emotes. Launched globally in 2020 with 2M+ players and an 8000+ member Discord.</p>
+							<p class="tape-notes__role"><strong>My role</strong> I joined during live-ops and reworked UI across the project, supporting new feature development on both front-end and back-end, including a new-player tutorial flow and a timed-chest system for earning weapons.</p>
+							<p class="tape-notes__links"><a class="rent" href="https://play.google.com/store/apps/details?id=com.tuokio.boomslingers&amp;hl=en_US" target="_blank" rel="noopener">Android</a> <a class="rent" href="https://apps.apple.com/gb/app/boom-slingers/id1507936643" target="_blank" rel="noopener">iOS</a> <a class="rent" href="https://store.steampowered.com/app/2075050/Boom_Slingers/" target="_blank" rel="noopener">Steam</a></p>
+						</div>
+					</li>
+
+					<li class="tape-slot" id="tape-apex-kings" data-kind="video" data-media="Resources/Videos/ApexKingsTrailer.mp4" data-poster="media/projects/apex-kings.jpg">
+						<button class="cassette cassette--small" type="button">
+							<span class="cassette__label"><img src="media/projects/apex-kings.jpg" alt=""></span>
+							<span class="cassette__title tape">Apex Kings</span>
+							<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						</button>
+						<div class="tape-notes">
+							<h3>Apex Kings</h3>
+							<p class="tape-notes__meta"><span>Nov 2022 - Jul 2023</span><span>Car collecting &amp; racing</span></p>
+							<p>A car-collecting and racing game backed by real brands. Collect cars and race them against real people.</p>
+							<p class="tape-notes__role"><strong>My role</strong> I worked as a generalist programmer across the whole game, from client-side asset loading and feature work to front- and back-end features like data importing and account security. I also helped set up the game's CDN and a CI pipeline to automate builds.</p>
+							<p class="tape-notes__links"><a class="rent" href="https://apexkings.io/" target="_blank" rel="noopener">Website</a></p>
+						</div>
+					</li>
+
+					<li class="tape-slot" id="tape-sabreurs" data-kind="still" data-media="media/projects/sabreurs.jpg">
+						<button class="cassette cassette--small" type="button">
+							<span class="cassette__label"><img src="media/projects/sabreurs.jpg" alt=""></span>
+							<span class="cassette__title tape">Sabreurs</span>
+							<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						</button>
+						<div class="tape-notes">
+							<h3>Sabreurs - A Noble Duel</h3>
+							<p class="tape-notes__meta"><span>Steam · Unity</span><span>PvP fencing</span></p>
+							<p>A complex player-versus-player fencing game built in Unity.</p>
+							<p class="tape-notes__role"><strong>My role</strong> I built controller handling and input, player movement and an audio controller, and handled the UI menus. I also integrated Steamworks (Steam SDK) and learned a lot about publishing on different platforms.</p>
+							<p class="tape-notes__links"><a class="rent" href="https://store.steampowered.com/app/921840/Sabreurs__A_Noble_Duel/" target="_blank" rel="noopener">Steam</a></p>
+						</div>
+					</li>
+
+					<li class="tape-slot" id="tape-fast-flare" data-kind="video" data-media="Resources/Videos/FastFlare.mp4" data-poster="media/projects/fast-flare.jpg">
+						<button class="cassette cassette--small" type="button">
+							<span class="cassette__label"><img src="media/projects/fast-flare.jpg" alt=""></span>
+							<span class="cassette__title tape">Fast Flare</span>
+							<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						</button>
+						<div class="tape-notes">
+							<h3>Fast Flare</h3>
+							<p class="tape-notes__meta"><span>Mobile · Unreal Engine 4</span><span>C++ &amp; Blueprints</span></p>
+							<p>A fast-paced mobile game built in Unreal Engine 4.</p>
+							<p class="tape-notes__role"><strong>My role</strong> I worked on gameplay elements like input handling, object pooling for map-piece generation and the scoring system. Built with both C++ and Blueprints, it was my first project using Unreal Engine and C++.</p>
+							<p class="tape-notes__links"><a class="rent" href="https://play.google.com/store/apps/details?id=com.FivePointStarDust.FastFlare&amp;hl=fi" target="_blank" rel="noopener">Android</a></p>
+						</div>
+					</li>
+
+					<li class="tape-slot" id="tape-power-mage" data-kind="still" data-media="media/projects/power-mage.jpg">
+						<button class="cassette cassette--small" type="button">
+							<span class="cassette__label"><img src="media/projects/power-mage.jpg" alt=""></span>
+							<span class="cassette__title tape">Power Mage</span>
+							<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						</button>
+						<div class="tape-notes">
+							<h3>Power Mage</h3>
+							<p class="tape-notes__meta"><span>PC · Unity</span><span>School project</span></p>
+							<p>A fast-paced single-player 3D game where you play a powerful wizard in a magic castle, fighting enemies for score and seeking crystals to customize your spells.</p>
+							<p class="tape-notes__role"><strong>My role</strong> I created the spell-customization menu and runtime spell modifiers using Unity's ScriptableObjects. A team project during my studies at Kajaani University of Applied Sciences where I learned a lot about the overall game development process.</p>
+							<p class="tape-notes__links"><a class="rent" href="https://ukkosstruck.itch.io/power-mage" target="_blank" rel="noopener">Itch-io</a></p>
+						</div>
+					</li>
+				</ol>
 			</div>
 		</section>
 
+		<section class="section" id="gamejam">
+			<div class="wrap">
+				<p class="section__eyebrow">48-hour sprints &amp; experiments</p>
+				<h2 class="tape section__title">Game Jam Projects</h2>
+				<p class="section__lead">Fast, weird and fun. The places I get to experiment with shaders, tools and new tech. These play on the same television.</p>
+
+				<ol class="shelf">
+					<li class="tape-slot" id="tape-pondwise" data-kind="still" data-media="Resources/Images/pondwise.png">
+						<button class="cassette cassette--small" type="button">
+							<span class="cassette__label"><img src="Resources/Images/pondwise.png" alt=""></span>
+							<span class="cassette__title tape">Pondwise</span>
+							<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						</button>
+						<div class="tape-notes">
+							<h3>Pondwise</h3>
+							<p class="tape-notes__meta"><span>Comfy Jam: Summer 2026</span><span>Cozy puzzle</span></p>
+							<p>A cozy puzzle about keeping frogs happy. Rewrite the rules in your book so every frog gets the neighbours it loves, dodges the ones it hates, and maybe lands a few it likes.</p>
+							<p class="tape-notes__role"><strong>My role</strong> I was one of two programmers on the team and handled everything outside the core puzzle rule logic.</p>
+							<p class="tape-notes__links"><a class="rent" href="https://maukii.itch.io/pondwise" target="_blank" rel="noopener">Itch-io</a></p>
+						</div>
+					</li>
+
+					<li class="tape-slot" id="tape-kick-the-puppet" data-kind="still" data-media="Resources/Images/kickthepuppet.png">
+						<button class="cassette cassette--small" type="button">
+							<span class="cassette__label"><img src="Resources/Images/kickthepuppet.png" alt=""></span>
+							<span class="cassette__title tape">Kick The Puppet</span>
+							<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						</button>
+						<div class="tape-notes">
+							<h3>Kick The Puppet</h3>
+							<p class="tape-notes__meta"><span>Finnish Game Jam 2026</span><span>Spot the odd one</span></p>
+							<p>Find the puppet that differs from the others and give it the BOOT before it's too late. Watch out though, they are tricky little fellas!</p>
+							<p class="tape-notes__role"><strong>My role</strong> I was the sole programmer and implemented everything in Unity, from the boot controls and the kick to the logic that singles out the odd puppet and runs each round.</p>
+							<p class="tape-notes__links"><a class="rent" href="https://maukii.itch.io/kick-the-puppet" target="_blank" rel="noopener">Itch-io</a></p>
+						</div>
+					</li>
+
+					<li class="tape-slot" id="tape-dot-garden" data-kind="video" data-media="Resources/Videos/DotGardenTrailer.mp4" data-poster="media/projects/dot-garden.jpg">
+						<button class="cassette cassette--small" type="button">
+							<span class="cassette__label"><img src="media/projects/dot-garden.jpg" alt=""></span>
+							<span class="cassette__title tape">Dot Garden</span>
+							<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						</button>
+						<div class="tape-notes">
+							<h3>Dot Garden</h3>
+							<p class="tape-notes__meta"><span>Global Game Jam 2021</span><span>Shaders</span></p>
+							<p>A pointillism-style experience built with custom shaders, our entry to Global Game Jam 2021.</p>
+							<p class="tape-notes__role"><strong>My role</strong> I created the shader used to visualize meshes as points, including per-mesh point-size and color randomization. A project I loved working on to hone my shader skills.</p>
+							<p class="tape-notes__links"><a class="rent" href="https://tammukka.itch.io/dot-garden" target="_blank" rel="noopener">Itch-io</a></p>
+						</div>
+					</li>
+
+					<li class="tape-slot" id="tape-bob-and-steve" data-kind="video" data-media="Resources/Videos/BobAndSteveGameplay.mp4" data-poster="media/projects/bob-and-steve.jpg" data-fallback="Resources/Videos/BobAndSteve.gif">
+						<button class="cassette cassette--small" type="button">
+							<span class="cassette__label"><img src="media/projects/bob-and-steve.jpg" alt=""></span>
+							<span class="cassette__title tape">Bob &amp; Steve</span>
+							<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						</button>
+						<div class="tape-notes">
+							<h3>Bob &amp; Steve Climb an Abstract Mountain</h3>
+							<p class="tape-notes__meta"><span>GMTK Game Jam 2021</span><span>Co-op</span></p>
+							<p>A co-op climbing game where two players are connected and can only jump one at a time. Our GMTK 2021 entry, made with @kirstu.</p>
+							<p class="tape-notes__role"><strong>My role</strong> I wanted to learn new tools on this project, like Unity's new Input System and Collaborate. I wrote all the code and the core gameplay loop.</p>
+							<p class="tape-notes__links"><a class="rent" href="https://kirstu.itch.io/bobandsteve" target="_blank" rel="noopener">Itch-io</a></p>
+						</div>
+					</li>
+
+					<li class="tape-slot" id="tape-jantor" data-kind="gif" data-media="Resources/Videos/JANTOR.gif" data-poster="media/projects/jantor.jpg">
+						<button class="cassette cassette--small" type="button">
+							<span class="cassette__label"><img src="media/projects/jantor.jpg" alt=""></span>
+							<span class="cassette__title tape">JANTOR</span>
+							<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						</button>
+						<div class="tape-notes">
+							<h3>JANTOR</h3>
+							<p class="tape-notes__meta"><span>Ludum Dare 47 · 13th place</span><span>GameMaker Studio 2</span></p>
+							<p>A boss-fight loop game and my first project built in GameMaker Studio 2. It placed 13th in Ludum Dare 47.</p>
+							<p class="tape-notes__role"><strong>My role</strong> I built the loop system that drives player movement and JANTOR's living, looping motion, plus JANTOR's attacks, phases and the core gameplay loop.</p>
+							<p class="tape-notes__links"><a class="rent" href="https://tammukka.itch.io/jantor" target="_blank" rel="noopener">Itch-io</a></p>
+						</div>
+					</li>
+
+					<li class="tape-slot" id="tape-transemission" data-kind="still" data-media="media/projects/transemission.jpg">
+						<button class="cassette cassette--small" type="button">
+							<span class="cassette__label"><img src="media/projects/transemission.jpg" alt=""></span>
+							<span class="cassette__title tape">Transemission</span>
+							<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						</button>
+						<div class="tape-notes">
+							<h3>Transemission</h3>
+							<p class="tape-notes__meta"><span>Global Game Jam 2018</span><span>Audio-reactive</span></p>
+							<p>A rhythm game with a programmed, audio-reactive background, our Global Game Jam 2018 entry.</p>
+							<p class="tape-notes__role"><strong>My role</strong> I built a tool to extract input from audio files and drive the background elements, amplifying the rhythm of the songs.</p>
+							<p class="tape-notes__links"><a class="rent" href="https://www.youtube.com/watch?v=HDH3eNEbiMU" target="_blank" rel="noopener">Video</a></p>
+						</div>
+					</li>
+				</ol>
+			</div>
+		</section>
+
+		<!-- The rest of the shelf: games on itch.io, each cassette is a link -->
+		<section class="section" id="more">
+			<div class="wrap">
+				<p class="section__eyebrow">On itch.io</p>
+				<h2 class="tape section__title">More tapes</h2>
+				<p class="section__lead">More jam games and smaller things, all playable on itch.io</p>
+				<ul class="tapes">
+					<li><a class="cassette" href="https://maukii.itch.io/vigil" target="_blank" rel="noopener">
+						<span class="cassette__label"><img src="media/covers/vigil.png" alt="" width="315" height="250" loading="lazy"><span class="cassette__caption">1-bit short story</span></span>
+						<span class="cassette__title tape">VIGIL</span>
+						<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						<span class="cassette__sticker tape">Play in browser</span>
+						<span class="cassette__sticker cassette__sticker--new tape">New release</span>
+					</a></li>
+					<li><a class="cassette" href="https://nocturnaljelly.itch.io/do-your-best-anya" target="_blank" rel="noopener">
+						<span class="cassette__label"><img src="media/covers/do-your-best-anya.png" alt="" width="315" height="250" loading="lazy"><span class="cassette__caption">You&#039;re trying to pay off your debt, but your cat won&#039;t stop messing with your recipes...</span></span>
+						<span class="cassette__title tape">Do Your Best, Anya!</span>
+						<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						<span class="cassette__sticker tape">Play in browser</span>
+					</a></li>
+					<li><a class="cassette" href="https://adrian-agren.itch.io/321-snap" target="_blank" rel="noopener">
+						<span class="cassette__label"><img src="media/covers/321-snap.png" alt="" width="315" height="250" loading="lazy"><span class="cassette__caption">3, 2, 1, Snap! A little game about taking photos and reliving memories.</span></span>
+						<span class="cassette__title tape">To Make This Moment Last</span>
+						<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						<span class="cassette__sticker tape">Play in browser</span>
+					</a></li>
+					<li><a class="cassette" href="https://maukii.itch.io/gnome-shuffle" target="_blank" rel="noopener">
+						<span class="cassette__label"><img src="media/covers/gnome-shuffle.png" alt="" width="315" height="250" loading="lazy"><span class="cassette__caption">Help the Gnomes Escape the approaching void! Sacrifice your gnome brothers if you must!</span></span>
+						<span class="cassette__title tape">Gnome Shuffle</span>
+						<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						<span class="cassette__sticker tape">Play in browser</span>
+					</a></li>
+					<li><a class="cassette" href="https://maukii.itch.io/sausage-journey" target="_blank" rel="noopener">
+						<span class="cassette__label"><img src="media/covers/sausage-journey.png" alt="" width="315" height="250" loading="lazy"><span class="cassette__caption">SOFT-BODY PHYSICS and FLOPPY SAUSAGES!</span></span>
+						<span class="cassette__title tape">Sausage Journey</span>
+						<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						<span class="cassette__sticker tape">Play in browser</span>
+					</a></li>
+					<li><a class="cassette" href="https://tammukka.itch.io/thatcowboygame" target="_blank" rel="noopener">
+						<span class="cassette__label"><img src="media/covers/thatcowboygame.png" alt="" width="315" height="250" loading="lazy"><span class="cassette__caption">Local mobile party game where you&#039;re 4 outlaws of the Wild West</span></span>
+						<span class="cassette__title tape">ThatCowboyGame</span>
+						<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+					</a></li>
+					<li><a class="cassette" href="https://maukii.itch.io/pinball" target="_blank" rel="noopener">
+						<span class="cassette__label"><img src="media/covers/pinball.png" alt="" width="315" height="250" loading="lazy"></span>
+						<span class="cassette__title tape">Pinball</span>
+						<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						<span class="cassette__sticker tape">Play in browser</span>
+					</a></li>
+					<li><a class="cassette" href="https://maukii.itch.io/bubble-cat-pops-the-world" target="_blank" rel="noopener">
+						<span class="cassette__label"><img src="media/covers/bubble-cat-pops-the-world.png" alt="" width="315" height="250" loading="lazy"></span>
+						<span class="cassette__title tape">Bubble Cat Pops The World</span>
+						<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						<span class="cassette__sticker tape">Play in browser</span>
+					</a></li>
+					<li><a class="cassette" href="https://maukii.itch.io/gregthecourier" target="_blank" rel="noopener">
+						<span class="cassette__label"><img src="media/covers/gregthecourier.png" alt="" width="315" height="250" loading="lazy"><span class="cassette__caption">Load boxes quickly, but make sure you avoid the landmines!</span></span>
+						<span class="cassette__title tape">Greg The Courier</span>
+						<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						<span class="cassette__sticker tape">Play in browser</span>
+					</a></li>
+					<li><a class="cassette" href="https://maukii.itch.io/thealaskatapes" target="_blank" rel="noopener">
+						<span class="cassette__label"><img src="media/covers/thealaskatapes.png" alt="" width="315" height="250" loading="lazy"></span>
+						<span class="cassette__title tape">THE ALASKA TAPES</span>
+						<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						<span class="cassette__sticker tape">Play in browser</span>
+					</a></li>
+					<li><a class="cassette" href="https://maukii.itch.io/deep-enough" target="_blank" rel="noopener">
+						<span class="cassette__label"><img src="media/covers/deep-enough.png" alt="" width="315" height="250" loading="lazy"><span class="cassette__caption">Who knows what you&#039;ll find digging holes in your late uncles backyard. &quot;It&#039;ll be fun&quot;, they said...</span></span>
+						<span class="cassette__title tape">Deep Enough</span>
+						<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						<span class="cassette__sticker tape">Play in browser</span>
+					</a></li>
+					<li><a class="cassette" href="https://maukii.itch.io/choir" target="_blank" rel="noopener">
+						<span class="cassette__label"><img src="media/covers/choir.png" alt="" width="315" height="250" loading="lazy"><span class="cassette__caption">Our submissing for Pizza Doggy&#039;s Horror Jam #3 the https://itch.io/jam/pizza-doggys-horror-jam-3</span></span>
+						<span class="cassette__title tape">The Choir</span>
+						<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						<span class="cassette__sticker tape">Play in browser</span>
+					</a></li>
+					<li><a class="cassette" href="https://maukii.itch.io/decend" target="_blank" rel="noopener">
+						<span class="cassette__label"><img src="media/covers/decend.png" alt="" width="315" height="250" loading="lazy"></span>
+						<span class="cassette__title tape">Decend</span>
+						<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						<span class="cassette__sticker tape">Play in browser</span>
+					</a></li>
+					<li><a class="cassette" href="https://maukii.itch.io/growing-pains" target="_blank" rel="noopener">
+						<span class="cassette__label"><img src="media/covers/growing-pains.png" alt="" width="315" height="250" loading="lazy"></span>
+						<span class="cassette__title tape">Growing Pains</span>
+						<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+					</a></li>
+					<li><a class="cassette" href="https://maukii.itch.io/enox" target="_blank" rel="noopener">
+						<span class="cassette__label"><img src="media/covers/enox.png" alt="" width="315" height="250" loading="lazy"><span class="cassette__caption">I’m Enox! Ask me anything, and I’ll do my best to answer.</span></span>
+						<span class="cassette__title tape">ENOX</span>
+						<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						<span class="cassette__sticker tape">Play in browser</span>
+					</a></li>
+					<li><a class="cassette" href="https://keyesque.itch.io/kudzu" target="_blank" rel="noopener">
+						<span class="cassette__label"><img src="https://img.itch.zone/aW1nLzIzNTEzNzA4LnBuZw==/315x250%23c/4jSssc.png" alt="" width="315" height="250" loading="lazy"><span class="cassette__caption">Work at a flower shop; learn its secrets.</span></span>
+						<span class="cassette__title tape">Kudzu</span>
+						<span class="cassette__window"><i class="reel"></i><i class="reel"></i></span>
+						<span class="cassette__sticker tape">Play in browser</span>
+					</a></li>
+				</ul>
+			</div>
+		</section>
+
+		<section class="section" id="about">
+			<div class="wrap">
+				<p class="section__eyebrow">About me</p>
+				<h2 class="tape section__title">Hi, I'm Mauno.</h2>
+				<div class="member">
+					<p class="member__head"><span>Maukii Video</span><span>Member card</span></p>
+					<div class="member__side">
+						<div class="member__photo"><img src="Resources/Images/avatar_small.png" alt="Mauno Kiiskinen" width="64" height="64"></div>
+						<ul class="badges">
+							<li>Unity</li><li>C#</li><li>Unreal</li><li>C++</li><li>Shaders</li><li>Gameplay</li><li>Tools</li><li>Backend</li>
+						</ul>
+					</div>
+					<div class="member__text">
+						<h3>Mauno Kiiskinen</h3>
+						<p class="member__lead">A game developer &amp; programmer currently working at <a href="https://www.smallgiantgames.com/" target="_blank" rel="noopener">Small Giant Games</a> on <a href="https://www.empiresandpuzzles.com/" target="_blank" rel="noopener">Empires &amp; Puzzles</a>.</p>
+						<p>Since 2016 I've been exploring digital landscapes as a game developer. My weapons of choice are Unity and C#, which I've used to bring gaming fantasies to life, from crafting free-to-play mobile games to epic quests onto Steam. One of my proudest achievements was transforming a free-to-play mobile game into a full-fledged Steam release, complete with controller support.</p>
+						<p>On the tech side, Unity is my trusty steed, but I'm known to tame Unreal when the occasion calls for it. I've dabbled in the arcane arts of shaders, mastered the intricacies of optimization, and made user interfaces sparkle like rare in-game items. My journey has spanned both front-end and back-end development, forging new content and features that beckon players to return for more.</p>
+						<p class="member__actions">
+							<a class="rent" href="#work">View my work</a>
+							<a class="rent rent--plain" href="https://www.linkedin.com/in/mauno-kiiskinen-389045151/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+						</p>
+						<ul class="socials">
+							<li><a class="tape" href="https://www.linkedin.com/in/mauno-kiiskinen-389045151/" target="_blank" rel="noopener">LinkedIn</a></li>
+							<li><a class="tape" href="https://github.com/maukii?tab=repositories" target="_blank" rel="noopener">GitHub</a></li>
+							<li><a class="tape" href="https://maukii.itch.io/" target="_blank" rel="noopener">itch.io</a></li>
+							<li><a class="tape" href="https://twitter.com/maunokiiskinen" target="_blank" rel="noopener">Twitter</a></li>
+						</ul>
+					</div>
+					<span class="member__barcode" aria-hidden="true"></span>
+				</div>
+			</div>
+		</section>
 	</main>
 
-	<!-- Project detail modal -->
-	<div class="modal" id="detailModal" aria-hidden="true" role="dialog" aria-modal="true">
-		<div class="modal-backdrop" data-close></div>
-		<div class="modal-panel" role="document">
-			<button class="modal-close" data-close aria-label="Close"><i class="fas fa-times"></i></button>
-			<div class="modal-media" id="modalMedia"></div>
-			<div class="modal-info" id="modalInfo"></div>
-		</div>
-	</div>
-
-	<footer class="site-footer">
-		<span>&copy; <span id="year"></span> Mauno Kiiskinen</span>
-		<span>Built with too much coffee.</span>
+	<footer class="footer">
+		<p class="footer__rewind"><a href="#top">&#9668;&#9668; Be kind, rewind</a></p>
+		<p>&copy; <span id="year"></span> Mauno Kiiskinen · Built with too much coffee.</p>
 	</footer>
 
-	<script src="assets/js/portfolio.js"></script>
+	<script src="js/hero.js"></script>
+	<script src="js/shop.js"></script>
 </body>
 </html>
